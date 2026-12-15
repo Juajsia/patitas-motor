@@ -1,7 +1,6 @@
 
 const ListaEnlazada = require('../src/ListaEnlazada');
 
-// Atenciones veterinarias de Lola
 const atencion1 = {
     fecha: '02/02',
     motivo: 'Vacunación',
