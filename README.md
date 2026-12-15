@@ -86,7 +86,3 @@ node pruebas/nodos.js
 - Listas enlazadas simples.
 - Recorridos iterativos.
 - Módulos de JavaScript (`module.exports` y `require`).
-
-## 👨‍💻 Autor
-
-Proyecto desarrollado con fines académicos.
