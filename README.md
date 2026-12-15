@@ -1,60 +1,76 @@
-# 🐾 Patitas Motor
+# Patitas Motor 🐾
 
-Proyecto académico desarrollado en JavaScript para comprender e implementar una lista enlazada simple mediante nodos y referencias entre objetos.
+Proyecto académico desarrollado en JavaScript para administrar
+los historiales clínicos de mascotas mediante estructuras
+de datos dinámicas.
 
-## 📋 Descripción
+## Descripción
 
-Patitas Motor permite representar el historial de atenciones veterinarias de Lola, una gata de 4 años, utilizando una estructura de datos enlazada.
+Patitas Motor permite registrar y consultar las atenciones
+veterinarias de diferentes mascotas.
 
-Cada nodo almacena una atención veterinaria y una referencia al siguiente nodo.
+Cada mascota cuenta con un historial independiente implementado
+mediante una lista enlazada.
 
-## 🛠️ Tecnologías utilizadas
+El proyecto permite almacenar atenciones, buscarlas, insertarlas,
+eliminarlas y generar reportes con información clínica y financiera.
 
-- JavaScript
-- Node.js
-- Git
-- GitHub
-- Visual Studio Code
+## Estructuras de datos
 
-## 📁 Estructura del proyecto
+### Nodo
+
+Representa cada elemento de una lista enlazada.
+Contiene un dato y una referencia al siguiente nodo.
+
+### ListaEnlazada
+
+Implementa una lista enlazada simple con referencias a la cabeza
+y la cola, además de un contador de elementos.
+
+Incluye operaciones como:
+
+- Agregar al inicio.
+- Agregar al final.
+- Recorrer la lista.
+- Convertir la lista en un arreglo.
+- Buscar elementos.
+- Insertar después de un elemento.
+- Eliminar elementos.
+
+### RegistroClinico
+
+Administra los historiales de las mascotas mediante un Map.
+
+Cada mascota tiene asociada una ListaEnlazada que almacena
+sus atenciones veterinarias.
+
+## Estructura del proyecto
 
 ```text
 patitas-motor/
-│
 ├── src/
-│   └── Nodo.js
-│
+│   ├── Nodo.js
+│   ├── ListaEnlazada.js
+│   ├── RegistroClinico.js
+│   └── reporte.js
 ├── pruebas/
-│   └── nodos.js
-│
+│   ├── nodos.js
+│   └── lista.js
 ├── bitacora.md
-│
 └── README.md
 ```
 
-## 🧩 Funcionalidades
-
-- Creación de nodos mediante clases.
-- Almacenamiento de atenciones veterinarias.
-- Enlazamiento manual de nodos.
-- Recorrido de la lista mediante ciclos `while`.
-- Visualización del historial veterinario.
-- Cálculo del costo total de las atenciones.
-- Documentación del funcionamiento de las referencias entre nodos.
-
-## 🚀 Instalación y ejecución
-
-### Requisitos
+## Requisitos
 
 - Node.js instalado.
-- Git instalado.
+- No requiere dependencias externas.
 
-### Ejecutar el proyecto
+## Ejecución
 
 Clonar el repositorio:
 
 ```bash
-git clone https://github.com/TU-USUARIO/patitas-motor.git
+git clone URL_DEL_REPOSITORIO
 ```
 
 Ingresar a la carpeta:
@@ -63,26 +79,30 @@ Ingresar a la carpeta:
 cd patitas-motor
 ```
 
-Ejecutar el archivo principal:
+Ejecutar las pruebas de nodos:
 
 ```bash
 node pruebas/nodos.js
 ```
 
-## 📊 Datos del historial
+Ejecutar las pruebas de listas enlazadas:
 
-| Fecha | Atención        | Veterinario |    Costo |
-| ----- | --------------- | ----------- | -------: |
-| 02/02 | Vacunación      | Dra. Ríos   |  $85.000 |
-| 15/03 | Control de peso | Dr. Gómez   |  $40.000 |
-| 20/05 | Limpieza dental | Dra. Ríos   | $150.000 |
+```bash
+node pruebas/lista.js
+```
 
-**Costo total del historial: $275.000**
+Generar los reportes clínicos:
 
-## 📚 Conceptos aplicados
+```bash
+node src/reporte.js
+```
 
-- Clases y constructores.
-- Propiedades y referencias entre objetos.
-- Listas enlazadas simples.
-- Recorridos iterativos.
-- Módulos de JavaScript (`module.exports` y `require`).
+## Mascotas registradas
+
+- Lola: 3 atenciones.
+- Toby: 3 atenciones.
+- Mía: 2 atenciones.
+
+## Autor
+
+Proyecto académico de estructuras de datos.

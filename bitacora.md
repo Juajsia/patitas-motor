@@ -558,3 +558,103 @@ Se aprendió a buscar información utilizando funciones de condición, insertar 
 También se comprendió la importancia de utilizar referencias al nodo anterior y al nodo actual para realizar correctamente las eliminaciones.
 
 Finalmente, se identificó que eliminar la cola tiene una complejidad O(n) debido a que la estructura no almacena referencias hacia los nodos anteriores.
+
+# Reto 4: Integración de historiales clínicos
+
+## 1. Objetivo
+
+Integrar los historiales de varias mascotas en un registro clínico,
+utilizando listas enlazadas para almacenar sus atenciones.
+
+También se generan reportes con el número de atenciones, el costo
+total y la última vacunación registrada.
+
+## 2. Estructura utilizada
+
+Se implementó la clase RegistroClinico, que utiliza un Map para
+almacenar los historiales de las mascotas.
+
+Cada mascota tiene asociada una ListaEnlazada independiente.
+
+Ejemplo de la estructura:
+
+RegistroClinico
+|
+|-- Lola -> ListaEnlazada
+| |-- Vacunación anual
+| |-- Control de peso
+| |-- Limpieza dental
+|
+|-- Toby -> ListaEnlazada
+| |-- Consulta por cojera
+| |-- Radiografía de pata
+| |-- Vacunación anual
+|
+|-- Mía -> ListaEnlazada
+|-- Esterilización
+|-- Control posquirúrgico
+
+## 3. Composición de clases
+
+RegistroClinico utiliza objetos de la clase ListaEnlazada
+para almacenar las atenciones de cada mascota.
+
+El Map funciona como índice para localizar rápidamente
+el historial correspondiente a cada nombre.
+
+## 4. Generación de reportes
+
+Se implementó el archivo reporte.js, encargado de:
+
+- Cargar las ocho atenciones proporcionadas.
+- Registrar cada atención en su respectivo historial.
+- Recorrer las listas para mostrar los registros.
+- Calcular el número de atenciones.
+- Calcular el costo total.
+- Encontrar la última vacunación utilizando buscar.
+
+## 5. Comparación entre lista enlazada y arreglo
+
+| Operación               | Lista enlazada | Arreglo         |
+| ----------------------- | -------------- | --------------- |
+| Agregar al final        | O(1)           | O(1) amortizado |
+| Agregar al inicio       | O(1)           | O(n)            |
+| Acceder a la atención k | O(n)           | O(1)            |
+| Buscar un elemento      | O(n)           | O(n)            |
+| Eliminar el primero     | O(1)           | O(n)            |
+
+### Análisis de las operaciones
+
+**Agregar al final:**
+La lista enlazada utiliza una referencia a la cola, por lo que
+puede insertar un nodo directamente. El arreglo tiene un costo
+O(1) amortizado, aunque ocasionalmente necesita redimensionarse.
+
+**Agregar al inicio:**
+La lista enlazada solamente actualiza la cabeza. En un arreglo,
+los demás elementos deben desplazarse para abrir espacio.
+
+**Acceder a la atención k:**
+En una lista enlazada es necesario recorrer los nodos desde
+la cabeza hasta encontrar la posición. En un arreglo se accede
+directamente mediante el índice.
+
+**Buscar un elemento:**
+Ambas estructuras pueden necesitar recorrer todos sus elementos
+cuando el dato buscado no existe o está al final.
+
+**Eliminar el primero:**
+En la lista enlazada basta con actualizar la cabeza al siguiente
+nodo. En un arreglo es necesario desplazar los elementos restantes.
+
+## 6. Conclusión
+
+La lista enlazada es conveniente cuando se realizan inserciones
+y eliminaciones frecuentes al inicio o al final.
+
+El arreglo resulta más eficiente cuando se necesita acceder
+directamente a elementos mediante índices.
+
+En este proyecto se utilizó una lista enlazada para cada mascota,
+porque permite mantener historiales dinámicos y recorrer las
+atenciones de forma secuencial.

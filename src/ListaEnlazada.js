@@ -37,18 +37,23 @@ class ListaEnlazada {
     }
 
 
-    buscar(condicion) {
+    buscar(condicion, buscarUltimo = false) {
         let actual = this.cabeza;
+        let encontrado = null;
 
         while (actual !== null) {
             if (condicion(actual.dato)) {
-                return actual.dato;
+                encontrado = actual.dato;
+
+                if (!buscarUltimo) {
+                    return encontrado;
+                }
             }
 
             actual = actual.siguiente;
         }
 
-        return null;
+        return encontrado;
     }
 
     insertarDespuesDe(condicion, dato) {
