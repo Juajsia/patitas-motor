@@ -380,3 +380,181 @@ Se comprendió la importancia de mantener referencias tanto al primer nodo como 
 También se aplicaron funciones callback para recorrer los datos y se realizaron pruebas para verificar que las referencias y el tamaño se mantuvieran correctamente.
 
 La principal ventaja de esta implementación es que permite insertar elementos al inicio y al final en tiempo constante O(1), independientemente de la cantidad de nodos existentes.
+
+---
+
+# Reto 3: Búsqueda, inserción y eliminación de nodos
+
+## 14. Objetivo
+
+Ampliar la implementación de la lista enlazada para permitir buscar atenciones, insertar nuevos nodos después de uno existente y eliminar nodos mediante funciones de condición.
+
+También se trabajó con los casos borde relacionados con la cabeza, la cola y las listas vacías.
+
+## 15. Análisis de las eliminaciones
+
+Antes de programar se analizaron los tres escenarios principales de eliminación.
+
+### Caso 1. Eliminar la cabeza
+
+Antes:
+
+```text
+cabeza
+   |
+   v
+  [A] → [B] → [C] → null
+                 ^
+                 |
+                cola
+```
+
+Después:
+
+```text
+cabeza
+   |
+   v
+  [B] → [C] → null
+          ^
+          |
+         cola
+```
+
+Se actualiza la referencia `cabeza` para que apunte al segundo nodo. La cola permanece igual.
+
+### Caso 2. Eliminar un nodo intermedio
+
+Antes:
+
+```text
+cabeza
+   |
+   v
+  [A] → [B] → [C] → null
+                 ^
+                 |
+                cola
+```
+
+Después:
+
+```text
+cabeza
+   |
+   v
+  [A] ─────→ [C] → null
+                 ^
+                 |
+                cola
+```
+
+El nodo anterior al eliminado actualiza su referencia `siguiente` para apuntar directamente al siguiente nodo.
+
+### Caso 3. Eliminar la cola
+
+Antes:
+
+```text
+cabeza
+   |
+   v
+  [A] → [B] → [C] → null
+                 ^
+                 |
+                cola
+```
+
+Después:
+
+```text
+cabeza
+   |
+   v
+  [A] → [B] → null
+          ^
+          |
+         cola
+```
+
+Se actualiza la cola para que apunte al nodo anterior y su propiedad `siguiente` queda en `null`.
+
+## 16. Métodos implementados
+
+Se modificó el archivo `src/ListaEnlazada.js` y se agregaron tres métodos:
+
+### buscar(condicion)
+
+Recorre la lista hasta encontrar el primer dato que cumpla la condición.
+
+Devuelve el dato encontrado o `null` si no existe.
+
+### insertarDespuesDe(condicion, dato)
+
+Busca el primer nodo que cumpla la condición e inserta un nuevo nodo después de él.
+
+Si el nodo encontrado es la cola, se actualiza la referencia `cola`.
+
+Devuelve `true` si la inserción fue exitosa y `false` si no se encontró el nodo.
+
+### eliminar(condicion)
+
+Utiliza dos referencias:
+
+- `anterior`: representa el nodo anterior al actual.
+- `actual`: representa el nodo que se está evaluando.
+
+Cuando encuentra el nodo solicitado, actualiza las referencias para retirarlo de la lista.
+
+Devuelve el dato eliminado o `null` si no encuentra coincidencias.
+
+## 17. Pruebas realizadas
+
+Se actualizaron las pruebas en `pruebas/lista.js`, utilizando las atenciones veterinarias de Lola.
+
+Se verificaron los siguientes escenarios:
+
+1. Eliminar un elemento de una lista vacía.
+2. Eliminar el único nodo de la lista.
+3. Eliminar la cabeza.
+4. Eliminar la cola.
+5. Intentar eliminar un elemento inexistente.
+6. Insertar un elemento después de la cola.
+
+Después de cada operación se revisaron las referencias `cabeza` y `cola`, el tamaño y el orden de las atenciones.
+
+También se realizaron pruebas adicionales de búsqueda e inserción en una posición intermedia.
+
+## 18. Análisis de complejidad
+
+| Método              | Complejidad | Explicación                               |
+| ------------------- | ----------- | ----------------------------------------- |
+| buscar()            | O(n)        | Puede recorrer todos los nodos.           |
+| insertarDespuesDe() | O(n)        | Necesita buscar el nodo donde insertar.   |
+| eliminar()          | O(n)        | Necesita encontrar el nodo y su anterior. |
+| recorrer()          | O(n)        | Visita todos los nodos.                   |
+| aArreglo()          | O(n)        | Copia los datos de todos los nodos.       |
+| estaVacia()         | O(1)        | Consulta el tamaño.                       |
+| obtenerTamanio()    | O(1)        | Devuelve el tamaño almacenado.            |
+| agregarAlFinal()    | O(1)        | Utiliza la referencia cola.               |
+| agregarAlInicio()   | O(1)        | Actualiza directamente la cabeza.         |
+
+### ¿Por qué eliminar la cola requiere O(n)?
+
+En una lista simplemente enlazada, cada nodo solamente conoce al siguiente.
+
+Aunque tenemos una referencia directa a la cola, no podemos acceder directamente al nodo anterior.
+
+Por esta razón, debemos comenzar desde `cabeza` y recorrer los nodos hasta encontrar aquel cuyo siguiente sea la cola.
+
+En el peor escenario tendremos que visitar todos los nodos, por lo que la operación tiene complejidad O(n).
+
+## 19. Conclusiones
+
+En este reto se ampliaron las operaciones disponibles en nuestra lista enlazada.
+
+Se aprendió a buscar información utilizando funciones de condición, insertar nodos en posiciones específicas y eliminar elementos sin perder la conexión entre los nodos restantes.
+
+También se comprendió la importancia de utilizar referencias al nodo anterior y al nodo actual para realizar correctamente las eliminaciones.
+
+Finalmente, se identificó que eliminar la cola tiene una complejidad O(n) debido a que la estructura no almacena referencias hacia los nodos anteriores.
