@@ -658,3 +658,124 @@ directamente a elementos mediante índices.
 En este proyecto se utilizó una lista enlazada para cada mascota,
 porque permite mantener historiales dinámicos y recorrer las
 atenciones de forma secuencial.
+
+# Reto 5: Implementación de una cola FIFO
+
+## 1. Objetivo
+
+Implementar una cola basada en nodos que permita agregar y retirar
+elementos siguiendo el principio FIFO (First In, First Out).
+
+Esto significa que el primer elemento que ingresa es el primero
+que sale.
+
+## 2. Estructura de la cola
+
+La cola utiliza dos referencias principales:
+
+- frente: apunta al primer nodo.
+- final: apunta al último nodo.
+
+Cada nodo contiene un dato y una referencia al siguiente nodo.
+
+## 3. Diagrama de funcionamiento
+
+Después de encolar a Lola, Toby y Mía:
+
+frente final
+| |
+v v
+[Lola] -> [Toby] -> [Mía] -> null
+
+Después de desencolar una vez:
+
+frente final
+| |
+v v
+[Toby] -> [Mía] -> null
+
+Lola fue retirada porque era el primer elemento
+que había ingresado a la cola.
+
+## 4. Métodos implementados
+
+- encolar(dato): agrega un nuevo nodo al final.
+- desencolar(): elimina y devuelve el dato del frente.
+- verFrente(): consulta el primer elemento sin eliminarlo.
+- estaVacia(): indica si la cola no contiene elementos.
+- tamanio(): devuelve la cantidad de elementos.
+
+Se reutilizó la clase Nodo.js para construir la estructura.
+
+## 5. Pruebas realizadas
+
+Se crearon cinco turnos veterinarios:
+
+1. Lola.
+2. Toby.
+3. Mía.
+4. Max.
+5. Luna.
+
+Al desencolar los elementos, se comprobó que salen
+en el mismo orden en el que ingresaron.
+
+También se verificaron los siguientes casos:
+
+- Desencolar una cola vacía devuelve null.
+- Consultar el frente de una cola vacía devuelve null.
+- Al retirar el último elemento, frente y final quedan en null.
+- El tamaño disminuye correctamente.
+
+## 6. Comparación de rendimiento
+
+Se realizaron pruebas con 100.000 turnos utilizando
+console.time() para medir el tiempo de ejecución.
+
+| Operación               | Cola enlazada | Arreglo         |
+| ----------------------- | ------------- | --------------- |
+| Encolar                 | O(1)          | O(1) amortizado |
+| Desencolar              | O(1)          | O(n)            |
+| Consultar frente        | O(1)          | O(1)            |
+| Comprobar si está vacía | O(1)          | O(1)            |
+| Consultar tamaño        | O(1)          | O(1)            |
+
+### Resultados de la medición
+
+Completar esta tabla con los valores obtenidos
+al ejecutar node pruebas/cola.js:
+
+| Implementación | Operación          | Tiempo      |
+| -------------- | ------------------ | ----------- |
+| Cola enlazada  | Encolar 100.000    | **\_\_** ms |
+| Cola enlazada  | Desencolar 100.000 | **\_\_** ms |
+| Arreglo        | Encolar 100.000    | **\_\_** ms |
+| Arreglo        | Desencolar 100.000 | **\_\_** ms |
+
+### Análisis de las diferencias
+
+La cola enlazada puede encolar y desencolar en O(1)
+porque utiliza referencias al primer y último nodo.
+
+Para desencolar, solamente actualiza la referencia frente
+al siguiente nodo.
+
+En cambio, el método push() de los arreglos agrega elementos
+al final con complejidad O(1) amortizada.
+
+El método shift() tiene complejidad O(n), porque al retirar
+el primer elemento debe reorganizar los índices de los
+elementos restantes.
+
+Por esta razón, cuando se realizan muchas operaciones de
+desencolado, la cola enlazada puede ofrecer un mejor
+rendimiento que un arreglo utilizando shift().
+
+## 7. Conclusión
+
+La implementación de la cola permitió comprender el principio
+FIFO y el funcionamiento de las referencias frente y final.
+
+También se comprobó que una estructura enlazada permite
+realizar inserciones y eliminaciones en tiempo constante,
+sin necesidad de recorrer sus elementos.
