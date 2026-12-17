@@ -779,3 +779,111 @@ FIFO y el funcionamiento de las referencias frente y final.
 También se comprobó que una estructura enlazada permite
 realizar inserciones y eliminaciones en tiempo constante,
 sin necesidad de recorrer sus elementos.
+
+# Reto 6: Sistema de atención con prioridad
+
+## 1. Objetivo
+
+Implementar un sistema de recepción que administre dos colas:
+una para urgencias y otra para consultas generales.
+
+Las urgencias tienen prioridad, pero dentro de cada tipo
+de atención se conserva el orden de llegada.
+
+Cada atención tiene una duración de 20 minutos y existe
+un único consultorio.
+
+## 2. Cálculo manual de la simulación
+
+Se convirtió cada hora de llegada a minutos desde la medianoche
+para facilitar el control del tiempo.
+
+| Mascota | Tipo     | Llegada | Inicio | Espera |
+| ------- | -------- | ------- | ------ | ------ |
+| Toby    | General  | 08:00   | 08:00  | 0 min  |
+| Max     | General  | 08:05   | 09:20  | 75 min |
+| Luna    | Urgencia | 08:10   | 08:20  | 10 min |
+| Simón   | General  | 08:20   | 09:40  | 80 min |
+| Kira    | Urgencia | 08:25   | 08:40  | 15 min |
+| Nala    | General  | 08:40   | 10:00  | 80 min |
+| Rocky   | Urgencia | 09:00   | 09:00  | 0 min  |
+
+### Traza manual
+
+| Hora  | Evento                                      |
+| ----- | ------------------------------------------- |
+| 08:00 | Toby comienza su atención.                  |
+| 08:05 | Llega Max; espera en generales.             |
+| 08:10 | Llega Luna; espera en urgencias.            |
+| 08:20 | Termina Toby. Comienza Luna.                |
+| 08:20 | Llega Simón; espera en generales.           |
+| 08:25 | Llega Kira; espera en urgencias.            |
+| 08:40 | Termina Luna. Comienza Kira.                |
+| 08:40 | Llega Nala; espera en generales.            |
+| 09:00 | Llega Rocky y termina Kira. Comienza Rocky. |
+| 09:20 | Termina Rocky. Comienza Max.                |
+| 09:40 | Termina Max. Comienza Simón.                |
+| 10:00 | Termina Simón. Comienza Nala.               |
+| 10:20 | Termina Nala. Consultorio libre.            |
+
+## 3. Orden real de atención
+
+1. Toby - General.
+2. Luna - Urgencia.
+3. Kira - Urgencia.
+4. Rocky - Urgencia.
+5. Max - General.
+6. Simón - General.
+7. Nala - General.
+
+## 4. Cálculo de tiempos de espera
+
+El tiempo de espera se calcula restando la hora de llegada
+a la hora de inicio de la atención.
+
+Tiempo de espera = Hora de atención - Hora de llegada.
+
+### Promedio de urgencias
+
+(10 + 15 + 0) / 3 = 8.33 minutos.
+
+### Promedio de generales
+
+(0 + 75 + 80 + 80) / 4 = 58.75 minutos.
+
+## 5. Comparación entre cálculo manual y programa
+
+El orden de atención y los tiempos obtenidos mediante
+la simulación coinciden con el cálculo manual.
+
+| Verificación       | Cálculo manual                            | Programa  |
+| ------------------ | ----------------------------------------- | --------- |
+| Orden de atención  | Toby, Luna, Kira, Rocky, Max, Simón, Nala | Coincide  |
+| Promedio urgencias | 8.33 min                                  | 8.33 min  |
+| Promedio generales | 58.75 min                                 | 58.75 min |
+
+No se encontraron diferencias entre los resultados.
+
+## 6. Manejo de prioridades
+
+Se implementaron dos instancias de la clase Cola:
+
+- urgencias: almacena los turnos prioritarios.
+- generales: almacena las consultas generales.
+
+El método llamarSiguiente() revisa primero la cola de urgencias.
+Si está vacía, obtiene el siguiente turno de generales.
+
+El sistema no interrumpe una atención que ya comenzó.
+La prioridad se aplica cuando el consultorio queda libre.
+
+## 7. Conclusión
+
+La implementación permitió combinar dos colas FIFO para
+administrar turnos con diferentes prioridades.
+
+La simulación por eventos permitió representar las llegadas,
+los finales de atención y el cálculo de los tiempos de espera.
+
+Se comprobó que el sistema respeta la prioridad de urgencias,
+el orden de llegada y la disponibilidad del consultorio.
