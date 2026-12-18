@@ -145,6 +145,70 @@ class ListaEnlazada {
     obtenerTamanio() {
         return this.tamanio;
     }
+
+    tamanioRecursivo() {
+        function contar(nodo) {
+            // Caso base: no quedan nodos.
+            if (nodo === null) {
+                return 0;
+            }
+
+            // Reducción: contamos el nodo actual y avanzamos.
+            return 1 + contar(nodo.siguiente);
+        }
+
+        return contar(this.cabeza);
+    }
+
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            // Caso base.
+            if (nodo === null) {
+                return 0;
+            }
+
+            // Combinación: costo actual + costos siguientes.
+            return nodo.dato.costo + sumar(nodo.siguiente);
+        }
+
+        return sumar(this.cabeza);
+    }
+
+    buscarRecursivo(condicion) {
+        function buscar(nodo) {
+            // Caso base: llegamos al final sin encontrar coincidencias.
+            if (nodo === null) {
+                return null;
+            }
+
+            // Retorno temprano si encontramos el dato.
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+
+            // Continuamos con el siguiente nodo.
+            return buscar(nodo.siguiente);
+        }
+
+        return buscar(this.cabeza);
+    }
+
+    imprimirAlReves() {
+        function imprimir(nodo) {
+            // Caso base.
+            if (nodo === null) {
+                return;
+            }
+
+            // Primero llegamos hasta el último nodo.
+            imprimir(nodo.siguiente);
+
+            // Después imprimimos al regresar de las llamadas.
+            console.log(nodo.dato);
+        }
+
+        imprimir(this.cabeza);
+    }
 }
 
 module.exports = ListaEnlazada;

@@ -1512,3 +1512,113 @@ En este reto se reforzó el uso de la recursividad para resolver búsquedas y c�
 Se implementaron retornos tempranos para evitar recorridos innecesarios, arreglos para construir rutas y funciones auxiliares para separar responsabilidades.
 
 También se comprobó la importancia de aplicar los descuentos una sola vez, después de completar la suma recursiva.
+
+# Reto 11: Operaciones recursivas sobre listas enlazadas
+
+## Objetivo
+
+Implementar operaciones recursivas sobre los nodos de la lista enlazada, compararlas con sus versiones iterativas y analizar el uso de memoria de la pila de llamadas.
+
+## 1. Métodos recursivos implementados
+
+Se agregaron cuatro métodos a `ListaEnlazada`:
+
+- `tamanioRecursivo()`: cuenta los nodos de la lista.
+- `costoTotalRecursivo()`: suma el costo de todas las atenciones.
+- `buscarRecursivo(condicion)`: busca una atención que cumpla una condición.
+- `imprimirAlReves()`: imprime las atenciones desde la más reciente hasta la más antigua.
+
+Cada método utiliza una función auxiliar que recibe un nodo y utiliza `null` como caso base.
+
+## 2. Funcionamiento de la impresión inversa
+
+La función `imprimirAlReves()` realiza primero las llamadas recursivas hasta llegar al último nodo.
+
+Cuando alcanza el caso base, las llamadas comienzan a regresar y se ejecutan las instrucciones de impresión.
+
+Por ejemplo, para una lista:
+
+```text
+A → B → C → null
+```
+
+El resultado es:
+
+```text
+C
+B
+A
+```
+
+Esto funciona porque la pila de llamadas conserva los contextos de las llamadas anteriores. Al regresar, cada llamada continúa ejecutando la instrucción que tenía pendiente.
+
+Por esta razón, no fue necesario utilizar arreglos ni pilas explícitas.
+
+## 3. Comparación de resultados
+
+Se utilizaron los historiales de Lola, Toby y Mía.
+
+| Mascota | Cantidad de atenciones | Costo total |
+| ------- | ---------------------: | ----------: |
+| Lola    |                      3 |    $275.000 |
+| Toby    |                      3 |    $265.000 |
+| Mía     |                      2 |    $280.000 |
+
+Las versiones iterativas y recursivas produjeron los mismos resultados.
+
+También se comprobó que:
+
+- La búsqueda de una atención existente devuelve el mismo resultado en ambas versiones.
+- La búsqueda de una atención inexistente devuelve `null`.
+- Una lista vacía devuelve tamaño 0 y costo total 0.
+- La impresión inversa muestra primero la atención más reciente.
+
+## 4. Prueba de desbordamiento de pila
+
+Se creó una lista enlazada con 100.000 atenciones generadas automáticamente.
+
+Al ejecutar `tamanioRecursivo()` se observó el comportamiento del motor JavaScript frente a una cantidad elevada de llamadas recursivas.
+
+**Resultado obtenido:**
+
+[Escribir aquí el resultado real de la ejecución: si ocurrió `RangeError: Maximum call stack size exceeded` o si la operación terminó correctamente.]
+
+El error puede aparecer porque cada llamada recursiva necesita memoria en la pila de llamadas para conservar su contexto.
+
+La función genera una llamada por cada nodo y, antes de poder regresar, debe alcanzar el caso base.
+
+La memoria utilizada por la recursión es O(n), porque puede mantener hasta n llamadas pendientes.
+
+En cambio, el recorrido iterativo utiliza una referencia al nodo actual y un contador, por lo que necesita memoria auxiliar O(1).
+
+## 5. Tabla de complejidades
+
+| Operación                | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+| ------------------------ | ---------------- | ----------------- | ---------------- | ----------------- |
+| Tamaño recorriendo nodos | O(n)             | O(1)              | O(n)             | O(n)              |
+| Costo total              | O(n)             | O(1)              | O(n)             | O(n)              |
+| Búsqueda                 | O(n)             | O(1)              | O(n)             | O(n)              |
+| Impresión inversa        | O(n)             | O(n)              | O(n)             | O(n)              |
+
+La versión iterativa de impresión inversa puede utilizar un arreglo auxiliar. La versión recursiva reemplaza ese almacenamiento explícito por la pila de llamadas.
+
+Adicionalmente, el método `obtenerTamanio()` existente en la lista tiene complejidad O(1), porque devuelve directamente el atributo `tamanio`, sin recorrer los nodos.
+
+## 6. Decisión sobre las versiones oficiales
+
+Se decidió mantener las siguientes versiones como oficiales:
+
+- **Tamaño:** `obtenerTamanio()`, porque tiene complejidad O(1).
+- **Costo total:** versión iterativa, porque utiliza memoria auxiliar O(1).
+- **Búsqueda:** versión iterativa, porque evita el consumo adicional de memoria de la recursión.
+- **Impresión inversa:** se conserva la versión recursiva como ejercicio de recursión, pero para historiales grandes se prefiere una alternativa iterativa que evite desbordamientos.
+
+## 7. Conclusión
+
+Este reto permitió comprobar que las listas enlazadas pueden recorrerse de manera recursiva, ya que cada nodo contiene una referencia al siguiente nodo.
+
+Se comprobó que las versiones recursivas e iterativas pueden producir los mismos resultados, pero tienen diferencias importantes en el consumo de memoria.
+
+La recursión facilita la expresión de ciertas operaciones, como imprimir una lista al revés, pero puede generar errores de desbordamiento cuando la cantidad de nodos es demasiado grande.
+
+Por esta razón, se decidió conservar las implementaciones recursivas como parte del aprendizaje y utilizar las versiones iterativas para las operaciones oficiales que requieren mayor escalabilidad.
