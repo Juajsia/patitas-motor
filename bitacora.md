@@ -1622,3 +1622,74 @@ Se comprobó que las versiones recursivas e iterativas pueden producir los mismo
 La recursión facilita la expresión de ciertas operaciones, como imprimir una lista al revés, pero puede generar errores de desbordamiento cuando la cantidad de nodos es demasiado grande.
 
 Por esta razón, se decidió conservar las implementaciones recursivas como parte del aprendizaje y utilizar las versiones iterativas para las operaciones oficiales que requieren mayor escalabilidad.
+
+# Cierre del proyecto: Patitas Motor v1.0
+
+## Resumen de los 12 MiniRetos
+
+Durante el desarrollo del proyecto se construyó progresivamente un motor de gestión veterinaria, aplicando diferentes estructuras de datos y algoritmos.
+
+| MiniReto | Desarrollo realizado                                                              | Estructura o técnica utilizada        |
+| -------- | --------------------------------------------------------------------------------- | ------------------------------------- |
+| 1        | Construcción inicial de nodos y enlaces para representar atenciones de mascotas.  | Nodos y referencias                   |
+| 2        | Implementación de una lista enlazada con cabeza, cola y operaciones básicas.      | Lista enlazada                        |
+| 3        | Organización de los historiales clínicos por mascota.                             | `Map` y listas enlazadas              |
+| 4        | Recorrido y generación de reportes de los historiales.                            | Recorridos de listas enlazadas        |
+| 5        | Administración de turnos mediante una estructura FIFO.                            | Cola                                  |
+| 6        | Separación de turnos generales y urgencias, dando prioridad a las urgencias.      | Dos colas                             |
+| 7        | Implementación de acciones reversibles para corregir registros.                   | Pilas y patrón deshacer/rehacer       |
+| 8        | Integración de recepción, historiales y editor en una simulación completa.        | Colas, pilas y listas enlazadas       |
+| 9        | Construcción de un catálogo jerárquico de servicios.                              | Recursión sobre árboles de categorías |
+| 10       | Búsqueda de servicios, construcción de rutas, filtrado y cálculo de paquetes.     | Búsqueda y acumulación recursiva      |
+| 11       | Implementación y comparación de operaciones recursivas sobre listas enlazadas.    | Recursión sobre nodos                 |
+| 12       | Integración final, pruebas, organización de módulos y documentación del producto. | Integración de estructuras y pruebas  |
+
+## Elección de estructuras para cada problema
+
+### Nodos y listas enlazadas
+
+Se eligieron las listas enlazadas para almacenar los historiales clínicos porque permiten agregar nuevas atenciones al final en O(1), utilizando la referencia a la cola.
+
+Además, facilitan recorrer, buscar y eliminar atenciones sin necesitar desplazar los demás elementos.
+
+### Map
+
+Se utilizó `Map` para asociar cada mascota con su historial clínico. Esto permite localizar directamente la lista de una mascota mediante su identificador o nombre.
+
+### Colas
+
+Se eligieron colas porque la recepción debe respetar el orden de llegada de los turnos. Se implementaron dos colas para separar las consultas generales de las urgencias y permitir que estas últimas tengan prioridad.
+
+### Pilas
+
+Se utilizaron pilas para implementar las acciones de deshacer y rehacer. Su comportamiento LIFO permite recuperar la operación más reciente y revertirla.
+
+### Recursión
+
+Se utilizó recursión para recorrer el catálogo jerárquico, buscar servicios en distintos niveles, construir sus rutas y calcular los precios de los paquetes.
+
+También se aplicó sobre los nodos de la lista enlazada para comparar sus ventajas y limitaciones frente a las operaciones iterativas.
+
+## Integración final
+
+En el último MiniReto se reorganizó el proyecto separando las estructuras de datos de los módulos del dominio.
+
+Se creó `demo.js` para ejecutar una demostración completa del motor y `pruebas/todo.js` para verificar su funcionamiento mediante casos normales y casos borde.
+
+También se actualizó el README con las instrucciones de instalación, ejecución, descripción de los módulos y tabla de complejidades.
+
+## Conclusión general
+
+El desarrollo de Patitas permitió aplicar estructuras de datos a problemas concretos de una clínica veterinaria.
+
+Cada estructura se seleccionó de acuerdo con las necesidades del problema:
+
+- Listas enlazadas para historiales clínicos.
+- Map para organizar los historiales por mascota.
+- Colas para administrar los turnos.
+- Pilas para corregir operaciones.
+- Recursión para recorrer jerarquías y resolver operaciones sobre nodos.
+
+Finalmente, se integraron todos los componentes en Patitas Motor v1.0, con una demostración ejecutable, pruebas generales y documentación para facilitar su mantenimiento y evolución.
+
+El resultado es una primera versión funcional y organizada que permite continuar el desarrollo del sistema sobre una base de estructuras de datos propias.

@@ -1,5 +1,5 @@
 
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 // Construye una lista a partir de un arreglo de atenciones.
 function crearHistorial(atenciones) {

@@ -1,6 +1,5 @@
-
-const Recepcion = require('./Recepcion');
-const Editor = require('./Editor');
+const Editor = require("./dominio/Editor");
+const Recepcion = require("./dominio/Recepcion");
 
 const recepcion = new Recepcion();
 const editor = new Editor();

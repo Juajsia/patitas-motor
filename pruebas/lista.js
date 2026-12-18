@@ -1,5 +1,5 @@
 
-const ListaEnlazada = require('../src/ListaEnlazada');
+const ListaEnlazada = require('../src/estructuras/ListaEnlazada');
 
 const atencion1 = {
     fecha: '02/02',

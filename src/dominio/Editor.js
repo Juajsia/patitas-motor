@@ -1,6 +1,5 @@
-
-const RegistroClinico = require('./RegistroClinico');
-const Pila = require('./Pila');
+const Pila = require("../estructuras/Pila");
+const RegistroClinico = require("./RegistroClinico");
 
 class Editor {
     constructor(registro = new RegistroClinico()) {
