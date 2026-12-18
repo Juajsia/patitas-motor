@@ -1393,3 +1393,122 @@ La implementación permitió comprender cómo la recursividad facilita el proces
 
 **Una recomendación:** conserva la estructura de la bitácora que ya tienes y pega este bloque después del Reto 8. Así mantienes el historial de desarrollo ordenado y no reemplazas la documentación anterior.
 ```
+
+# Reto 10: Búsquedas recursivas, rutas y paquetes
+
+## Objetivo
+
+Implementar funciones recursivas que permitan buscar servicios dentro del catálogo, obtener su ubicación jerárquica, calcular paquetes con descuento y filtrar servicios por precio.
+
+## 1. Búsqueda de servicios
+
+Se implementó `buscarServicio(categoria, nombre)` para localizar un servicio en cualquier nivel del catálogo.
+
+- **Caso base:** el servicio se encuentra en la categoría actual.
+- **Reducción:** se busca en cada subcategoría.
+- **Combinación:** se devuelve inmediatamente el primer resultado encontrado.
+
+Si el servicio no existe, la función devuelve `null`.
+
+## 2. Ruta de un servicio
+
+Se implementó `rutaDeServicio(categoria, nombre)` utilizando una función auxiliar recursiva llamada `buscarRuta`.
+
+La ruta se construye mediante arreglos, agregando el nombre de cada categoría visitada hasta encontrar el servicio.
+
+Ejemplo:
+
+```javascript
+rutaDeServicio(catalogo, "Gata");
+```
+
+Resultado:
+
+```javascript
+["Patitas", "Cirugías", "Esterilización", "Gata"];
+```
+
+Si el servicio no existe, devuelve `null`.
+
+## 3. Precio de paquetes
+
+Se implementaron dos funciones:
+
+- `sumarServicios(categoria)`: suma recursivamente los precios de todos los servicios de una categoría y sus descendientes.
+- `precioPaquete(categoria)`: aplica el descuento del 10 % al resultado total.
+
+Prueba con Cirugías:
+
+| Concepto                |        Valor |
+| ----------------------- | -----------: |
+| Esterilización de gata  |     $280.000 |
+| Esterilización de perra |     $350.000 |
+| Limpieza dental         |     $150.000 |
+| Total                   |     $780.000 |
+| Descuento (10 %)        |      $78.000 |
+| Precio final            | **$702.000** |
+
+## 4. Servicios en un rango de precios
+
+Se implementó `serviciosEnRango(categoria, min, max)` para obtener todos los servicios cuyo precio se encuentre entre los valores indicados.
+
+La función revisa los servicios de la categoría actual y continúa recursivamente por todas sus subcategorías.
+
+Se utilizaron los límites inclusivos: el precio puede ser igual al mínimo o al máximo.
+
+Prueba:
+
+```javascript
+serviciosEnRango(catalogo, 80000, 150000);
+```
+
+En el catálogo original devuelve cinco servicios. Si se conserva la subcategoría Oftalmología del reto anterior, con Examen ocular de $95.000, devuelve seis.
+
+## 5. Análisis del error del descuento repetido
+
+Un error común consiste en aplicar el descuento del 10 % dentro de cada llamada recursiva.
+
+Esto produce un resultado incorrecto porque cada subcategoría aplica su propio descuento y la categoría principal vuelve a descontar el resultado.
+
+Ejemplo:
+
+Esterilización:
+
+```text
+($280.000 + $350.000) * 0.90 = $567.000
+```
+
+Limpieza dental:
+
+```text
+$150.000 * 0.90 = $135.000
+```
+
+Cirugías vuelve a aplicar el descuento:
+
+```text
+($567.000 + $135.000) * 0.90 = $631.800
+```
+
+El resultado correcto es $702.000, no $631.800.
+
+Para evitar este error, se separó la suma recursiva del descuento. Primero se suman todos los servicios y, cuando termina el recorrido, se aplica el 10 % una sola vez.
+
+## 6. Casos borde
+
+Se verificaron los siguientes casos:
+
+- Servicio existente en el primer nivel.
+- Servicio existente en un nivel profundo.
+- Servicio inexistente, que devuelve `null`.
+- Categoría sin servicios ni subcategorías.
+- Búsqueda por rango sin coincidencias, que devuelve un arreglo vacío.
+- Categoría vacía al calcular un paquete, cuyo resultado es cero.
+
+## 7. Conclusión
+
+En este reto se reforzó el uso de la recursividad para resolver búsquedas y cálculos sobre estructuras jerárquicas.
+
+Se implementaron retornos tempranos para evitar recorridos innecesarios, arreglos para construir rutas y funciones auxiliares para separar responsabilidades.
+
+También se comprobó la importancia de aplicar los descuentos una sola vez, después de completar la suma recursiva.
