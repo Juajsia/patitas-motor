@@ -52,10 +52,17 @@ patitas-motor/
 │   ├── Nodo.js
 │   ├── ListaEnlazada.js
 │   ├── RegistroClinico.js
-│   └── reporte.js
+│   ├── Cola.js
+│   ├── Recepcion.js
+│   ├── Pila.js
+│   ├── Editor.js
+│   ├── reporte.js
+│   └── simulacion.js
 ├── pruebas/
 │   ├── nodos.js
-│   └── lista.js
+│   ├── lista.js
+│   ├── cola.js
+│   └── editor.js
 ├── bitacora.md
 └── README.md
 ```

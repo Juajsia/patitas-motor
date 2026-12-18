@@ -1018,3 +1018,68 @@ acciones sobre los historiales clínicos.
 También se comprobó la importancia de almacenar
 información suficiente para restaurar correctamente
 una atención eliminada y conservar el orden original.
+
+## MiniReto 8 - Integración del motor Patitas
+
+### Objetivo
+
+Integrar las estructuras de datos desarrolladas durante los retos anteriores para ejecutar una simulación completa de una mañana de atención veterinaria.
+
+### Integración de estructuras
+
+La simulación utiliza las siguientes clases:
+
+- `Cola`: administra los turnos de atención siguiendo el principio FIFO.
+- `Pila`: permite deshacer y rehacer acciones del editor mediante LIFO.
+- `ListaEnlazada`: almacena las atenciones de cada mascota en orden secuencial.
+- `RegistroClinico`: administra los historiales de las mascotas mediante un `Map`.
+- `Recepcion`: organiza los turnos en dos colas, una para urgencias y otra para consultas generales.
+- `Editor`: registra las atenciones y permite corregir errores mediante deshacer y rehacer.
+
+### Tabla de estructuras y complejidad
+
+| Estructura     | Principio               | Uso en Patitas                                                | Operaciones principales                                                    |
+| -------------- | ----------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Nodo           | Secuencial              | Unidad básica que enlaza los elementos.                       | Crear nodo: O(1)                                                           |
+| Lista enlazada | Secuencial              | Almacenar el historial clínico de cada mascota.               | Agregar al inicio/final: O(1); buscar, eliminar y recorrer: O(n)           |
+| Cola           | FIFO                    | Administrar los turnos de atención.                           | Encolar: O(1); desencolar: O(1); consultar frente: O(1)                    |
+| Pila           | LIFO                    | Mantener las acciones de deshacer y rehacer.                  | Apilar: O(1); desapilar: O(1); consultar tope: O(1)                        |
+| Map            | Clave-valor             | Asociar cada mascota con su historial clínico.                | Consultar, insertar y eliminar por clave: O(1) promedio                    |
+| Recepción      | FIFO con prioridad      | Atender primero las urgencias y después los turnos generales. | Registrar llegada: O(1); llamar siguiente: O(1)                            |
+| Editor         | LIFO mediante dos pilas | Registrar atenciones y corregir errores.                      | Agregar: O(1) promedio; eliminar, deshacer y rehacer: O(n) en el peor caso |
+
+### Simulación de la mañana
+
+Se simularon siete llegadas:
+
+- Toby: General, 08:00.
+- Max: General, 08:05.
+- Luna: Urgencia, 08:10.
+- Simón: General, 08:20.
+- Kira: Urgencia, 08:25.
+- Nala: General, 08:40.
+- Rocky: Urgencia, 09:00.
+
+La política de recepción da prioridad a las urgencias, respetando el orden de llegada dentro de cada categoría.
+
+### Corrección de un error
+
+Durante la simulación, la atención de Toby fue registrada inicialmente en el historial de Max.
+
+El editor ejecutó `deshacer()` para eliminar el registro incorrecto y posteriormente agregó la atención al historial de Toby.
+
+De esta manera, se comprobó que el mecanismo de deshacer permite corregir operaciones sin modificar directamente las estructuras de datos.
+
+### Validación de seguridad
+
+Se realizó una llamada adicional a `llamarSiguiente()` cuando ambas colas estaban vacías.
+
+El sistema mostró un mensaje indicando que no había mascotas esperando y devolvió `null`, sin producir errores.
+
+### Resultado
+
+La simulación terminó correctamente con siete atenciones registradas en los historiales correspondientes.
+
+Se integraron las estructuras de datos, se comprobó la prioridad de urgencias, se corrigió un error de recepción y se validó el comportamiento de la sala vacía.
+
+**Versión del motor: v0.2**
