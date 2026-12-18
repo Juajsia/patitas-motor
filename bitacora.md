@@ -1083,3 +1083,313 @@ La simulación terminó correctamente con siete atenciones registradas en los hi
 Se integraron las estructuras de datos, se comprobó la prioridad de urgencias, se corrigió un error de recepción y se validó el comportamiento de la sala vacía.
 
 **Versión del motor: v0.2**
+
+# Reto 9: Recorrido recursivo del catálogo
+
+## 1. Objetivo
+
+Implementar funciones recursivas para recorrer un catálogo de servicios veterinarios organizado mediante categorías y subcategorías.
+
+Las funciones permiten:
+
+- Contar todos los servicios del catálogo.
+- Mostrar las categorías y sus servicios respetando la jerarquía.
+- Calcular la profundidad máxima del catálogo.
+
+También se busca comprobar que las funciones puedan procesar nuevas categorías sin modificar su implementación.
+
+## 2. Diseño de las funciones recursivas
+
+Antes de implementar las funciones se identificaron tres elementos fundamentales de la recursividad: caso base, reducción y combinación.
+
+### A. contarServicios(categoria)
+
+**Caso base:**
+
+Una categoría que no tiene subcategorías. En este caso, el ciclo no se ejecuta y la función devuelve la cantidad de servicios propios.
+
+**Reducción:**
+
+Recorrer las subcategorías utilizando `for...of` y llamar nuevamente a `contarServicios()` para cada una.
+
+**Combinación:**
+
+Sumar la cantidad de servicios propios de la categoría con los resultados obtenidos de todas sus subcategorías.
+
+### B. listarCatalogo(categoria, nivel)
+
+**Caso base:**
+
+Una categoría sin subcategorías. La función muestra su nombre y sus servicios, pero no realiza más llamadas recursivas.
+
+**Reducción:**
+
+Recorrer cada subcategoría y llamar nuevamente a `listarCatalogo()`, aumentando el nivel de profundidad en uno.
+
+**Combinación:**
+
+Mostrar el nombre de la categoría y sus servicios utilizando una sangría calculada mediante el nivel actual.
+
+### C. profundidad(categoria)
+
+**Caso base:**
+
+Una categoría sin subcategorías tiene una profundidad de 1.
+
+**Reducción:**
+
+Calcular recursivamente la profundidad de cada subcategoría.
+
+**Combinación:**
+
+Identificar la mayor profundidad entre las subcategorías y sumarle uno para incluir la categoría actual.
+
+## 3. Estructura del catálogo
+
+Se creó el archivo `src/catalogo.js`, utilizando un objeto principal llamado `catalogo`.
+
+La estructura contiene las siguientes categorías:
+
+- Patitas
+  - Consultas
+    - Especializada
+  - Cirugías
+    - Esterilización
+    - Limpieza dental
+  - Vacunas
+
+Cada categoría contiene:
+
+- `nombre`: nombre de la categoría.
+- `servicios`: arreglo de servicios con nombre y precio.
+- `subcategorias`: arreglo de categorías hijas con la misma estructura.
+
+Esta organización permite representar diferentes niveles de profundidad.
+
+## 4. Implementación de las funciones
+
+Se implementaron tres funciones recursivas.
+
+### contarServicios(categoria)
+
+Esta función comienza contando los servicios propios de la categoría mediante `categoria.servicios.length`.
+
+Después recorre las subcategorías y suma los resultados de las llamadas recursivas.
+
+```javascript
+function contarServicios(categoria) {
+  let total = categoria.servicios.length;
+
+  for (const subcategoria of categoria.subcategorias) {
+    total += contarServicios(subcategoria);
+  }
+
+  return total;
+}
+```
+
+### listarCatalogo(categoria, nivel)
+
+Esta función muestra el nombre de cada categoría y sus servicios.
+
+Utiliza el método `repeat()` para generar la sangría correspondiente al nivel de profundidad.
+
+```javascript
+function listarCatalogo(categoria, nivel = 0) {
+  const sangria = " ".repeat(nivel * 2);
+
+  console.log(`${sangria}${categoria.nombre}`);
+
+  for (const servicio of categoria.servicios) {
+    const sangriaServicio = " ".repeat((nivel + 1) * 2);
+
+    console.log(
+      `${sangriaServicio}- ${servicio.nombre}: $${servicio.precio.toLocaleString("es-CO")}`,
+    );
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    listarCatalogo(subcategoria, nivel + 1);
+  }
+}
+```
+
+### profundidad(categoria)
+
+Esta función calcula la profundidad máxima del catálogo.
+
+Recorre las subcategorías, calcula la profundidad de cada una y conserva el mayor resultado.
+
+Finalmente, suma uno para incluir el nivel de la categoría actual.
+
+```javascript
+function profundidad(categoria) {
+  let mayorProfundidad = 0;
+
+  for (const subcategoria of categoria.subcategorias) {
+    const profundidadHija = profundidad(subcategoria);
+
+    if (profundidadHija > mayorProfundidad) {
+      mayorProfundidad = profundidadHija;
+    }
+  }
+
+  return mayorProfundidad + 1;
+}
+```
+
+## 5. Pruebas del catálogo original
+
+Se ejecutaron las funciones utilizando el catálogo inicial.
+
+Para ejecutarlas se utilizó:
+
+```bash
+node src/catalogo.js
+```
+
+Los resultados obtenidos fueron:
+
+| Prueba                    | Resultado |
+| ------------------------- | --------: |
+| contarServicios(catalogo) |         9 |
+| profundidad(catalogo)     |         3 |
+
+El listado permitió comprobar que las categorías y los servicios aparecen organizados según su jerarquía.
+
+### Representación de la jerarquía
+
+```text
+Patitas
+  Consultas
+    - Consulta general: $60.000
+    - Consulta a domicilio: $90.000
+    Especializada
+      - Dermatología: $110.000
+      - Cardiología: $130.000
+  Cirugías
+    Esterilización
+      - Gata: $280.000
+      - Perra: $350.000
+    Limpieza dental
+      - Con anestesia: $150.000
+  Vacunas
+    - Rabia: $45.000
+    - Triple felina: $85.000
+```
+
+## 6. Prueba de modificación del catálogo
+
+Para comprobar que las funciones recursivas funcionan con diferentes niveles de profundidad, se agregó una nueva subcategoría dentro de Especializada.
+
+La nueva categoría fue Oftalmología, con el siguiente servicio:
+
+| Categoría    | Servicio      |  Precio |
+| ------------ | ------------- | ------: |
+| Oftalmología | Examen ocular | $95.000 |
+
+La modificación se realizó agregando el objeto a `subcategorias` de Especializada:
+
+```javascript
+especializada.subcategorias.push({
+  nombre: "Oftalmología",
+  servicios: [{ nombre: "Examen ocular", precio: 95000 }],
+  subcategorias: [],
+});
+```
+
+Después de agregar la categoría se ejecutaron nuevamente las tres funciones sin modificar su código.
+
+### Resultados del catálogo actualizado
+
+| Prueba                | Catálogo original | Catálogo actualizado |
+| --------------------- | ----------------: | -------------------: |
+| Cantidad de servicios |                 9 |                   10 |
+| Profundidad           |                 3 |                    4 |
+
+El listado también mostró correctamente la nueva categoría y su servicio.
+
+Esto demuestra que las funciones pueden procesar nuevas subcategorías automáticamente, incluso cuando se agregan niveles adicionales.
+
+## 7. Traza de la pila de llamadas de contarServicios()
+
+Se realizó una traza de ejecución utilizando la categoría Cirugías.
+
+Esta categoría no tiene servicios propios, pero contiene dos subcategorías:
+
+- Esterilización: tiene 2 servicios.
+- Limpieza dental: tiene 1 servicio.
+
+### Traza de llamadas
+
+```text
+contarServicios(Cirugías)
+│
+├── contarServicios(Esterilización)
+│   ├── Servicios propios: 2
+│   ├── No tiene subcategorías
+│   └── Retorna 2
+│
+├── contarServicios(Limpieza dental)
+│   ├── Servicios propios: 1
+│   ├── No tiene subcategorías
+│   └── Retorna 1
+│
+└── Cirugías suma los resultados:
+    0 + 2 + 1 = 3
+```
+
+### Tabla de ejecución
+
+| Llamada         | Servicios propios | Resultado |
+| --------------- | ----------------: | --------: |
+| Esterilización  |                 2 |         2 |
+| Limpieza dental |                 1 |         1 |
+| Cirugías        |                 0 |         3 |
+
+La función primero resuelve las llamadas de las subcategorías y después combina sus resultados para obtener el total de Cirugías.
+
+El resultado final es de **3 servicios**.
+
+## 8. Análisis de complejidad
+
+Se analizó la complejidad temporal de cada función.
+
+Sea:
+
+- `n`: cantidad total de categorías.
+- `s`: cantidad total de servicios.
+- `h`: profundidad máxima del catálogo.
+
+| Función           | Complejidad temporal | Explicación                                                |
+| ----------------- | -------------------- | ---------------------------------------------------------- |
+| contarServicios() | O(n + s)             | Visita todas las categorías y contabiliza sus servicios.   |
+| listarCatalogo()  | O(n + s)             | Recorre las categorías y muestra todos los servicios.      |
+| profundidad()     | O(n)                 | Visita cada categoría para encontrar la rama más profunda. |
+
+### Complejidad espacial
+
+Las tres funciones utilizan llamadas recursivas, por lo que necesitan espacio adicional para almacenar los registros de ejecución en la pila de llamadas.
+
+Su complejidad espacial auxiliar es O(h), donde `h` representa la profundidad máxima del catálogo.
+
+En el caso de `listarCatalogo()`, también se generan cadenas de sangría para representar los niveles de la jerarquía.
+
+## 9. Conclusiones
+
+En este reto se implementaron funciones recursivas para recorrer un catálogo de servicios veterinarios organizado mediante categorías y subcategorías.
+
+Se comprendió cómo funcionan los casos base, las llamadas recursivas y la combinación de resultados.
+
+También se comprobó que las funciones pueden procesar nuevas categorías sin necesidad de modificar su implementación.
+
+Al agregar Oftalmología dentro de Especializada, la cantidad de servicios pasó de 9 a 10 y la profundidad del catálogo aumentó de 3 a 4 niveles.
+
+Finalmente, se analizó la pila de llamadas de `contarServicios()` utilizando la categoría Cirugías, comprobando cómo los resultados de las subcategorías se acumulan hasta obtener el resultado final.
+
+La implementación permitió comprender cómo la recursividad facilita el procesamiento de estructuras anidadas cuya profundidad puede variar.
+
+```
+
+**Una recomendación:** conserva la estructura de la bitácora que ya tienes y pega este bloque después del Reto 8. Así mantienes el historial de desarrollo ordenado y no reemplazas la documentación anterior.
+```
