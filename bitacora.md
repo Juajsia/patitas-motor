@@ -887,3 +887,134 @@ los finales de atención y el cálculo de los tiempos de espera.
 
 Se comprobó que el sistema respeta la prioridad de urgencias,
 el orden de llegada y la disponibilidad del consultorio.
+
+# Reto 7: Sistema de deshacer y rehacer
+
+## 1. Objetivo
+
+Implementar una pila LIFO y utilizar dos pilas para
+administrar las operaciones de deshacer y rehacer
+en los historiales clínicos.
+
+## 2. Implementación de Pila
+
+Se implementó la clase Pila utilizando nodos y reutilizando
+la clase Nodo.js.
+
+Se eligió esta implementación porque permite agregar y retirar
+elementos del tope en tiempo constante, sin desplazar datos.
+
+Métodos implementados:
+
+- apilar(dato)
+- desapilar()
+- verTope()
+- estaVacia()
+- tamanio()
+
+## 3. Implementación de Editor
+
+La clase Editor utiliza RegistroClinico y administra
+dos pilas:
+
+- pilaDeshacer: almacena las acciones que pueden revertirse.
+- pilaRehacer: almacena las acciones que fueron deshechas.
+
+Cada acción contiene información sobre su tipo, mascota
+y atención correspondiente.
+
+Para las eliminaciones también se almacena la atención
+anterior, con el propósito de restaurar el registro
+en su posición original.
+
+## 4. Traza de ejecución
+
+Se realizaron las siguientes operaciones sobre el historial
+de Lola:
+
+A = Vacunación.
+B = Control de peso.
+C = Consulta general.
+
+Las pilas se representan desde el fondo hasta el tope.
+
+| Paso | Acción     | Historial | Deshacer     | Rehacer  |
+| ---- | ---------- | --------- | ------------ | -------- |
+| 1    | Agregar A  | A         | [+A]         | []       |
+| 2    | Agregar B  | A, B      | [+A, +B]     | []       |
+| 3    | Eliminar A | B         | [+A, +B, -A] | []       |
+| 4    | Deshacer   | A, B      | [+A, +B]     | [-A]     |
+| 5    | Deshacer   | A         | [+A]         | [-A, +B] |
+| 6    | Rehacer    | A, B      | [+A, +B]     | [-A]     |
+| 7    | Agregar C  | A, B, C   | [+A, +B, +C] | []       |
+| 8    | Rehacer    | A, B, C   | [+A, +B, +C] | []       |
+
+## 5. Análisis de la secuencia
+
+En el primer paso se agrega A y se registra la acción
+en la pila de deshacer.
+
+Después se agrega B y posteriormente se elimina A.
+
+Al ejecutar deshacer por primera vez, A vuelve a su
+posición original, antes de B.
+
+Al ejecutar deshacer nuevamente, B se elimina del historial.
+
+Después se ejecuta rehacer y B vuelve a agregarse.
+
+Posteriormente se agrega C. Esta nueva acción vacía
+la pila de rehacer.
+
+Por último, se intenta ejecutar rehacer, pero no ocurre
+ningún cambio porque la pila está vacía.
+
+El historial final contiene A, B y C.
+
+## 6. Complejidades
+
+### Clase Pila
+
+| Operación | Complejidad |
+| --------- | ----------- |
+| apilar    | O(1)        |
+| desapilar | O(1)        |
+| verTope   | O(1)        |
+| estaVacia | O(1)        |
+| tamanio   | O(1)        |
+
+Todas las operaciones trabajan directamente con el tope
+y no necesitan recorrer los nodos.
+
+### Clase Editor
+
+| Operación | Complejidad                                          |
+| --------- | ---------------------------------------------------- |
+| agregar   | O(1) promedio para el registro y O(1) para las pilas |
+| eliminar  | O(n)                                                 |
+| deshacer  | O(n) en el peor caso                                 |
+| rehacer   | O(n) en el peor caso                                 |
+
+Las operaciones de la pila son O(1), pero las operaciones
+del editor pueden necesitar recorrer el historial clínico
+para localizar o restaurar una atención.
+
+## 7. Regla de las nuevas acciones
+
+Cuando se realiza una acción nueva después de deshacer,
+se vacía la pila de rehacer.
+
+Esto evita recuperar acciones que pertenecían a una
+secuencia anterior del historial.
+
+## 8. Conclusión
+
+La implementación permitió aplicar el principio LIFO
+para construir un sistema de deshacer y rehacer.
+
+Mediante dos pilas se pueden revertir y recuperar
+acciones sobre los historiales clínicos.
+
+También se comprobó la importancia de almacenar
+información suficiente para restaurar correctamente
+una atención eliminada y conservar el orden original.
